@@ -736,6 +736,35 @@
               memory, checked by a self-checking testbench that verifies every load against a shadow
               copy of memory.
             </p>
+            <div class="project-figs">
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/cpu-cache-block-diagram.jpg"
+                  data-caption="Block diagram: the 5-stage pipeline (IF, ID, EX, MEM, WB) with forwarding into decode, the 3-level cache hierarchy used as data memory, and the stall logic that freezes the PC and all four pipeline registers until the memory reports access_done.">
+                  <img src="assets/projects/cpu-cache-block-diagram-thumb.jpg" loading="lazy" width="800" height="545"
+                    alt="Block diagram of a 5-stage pipelined CPU with forwarding, a three-level cache hierarchy as data memory, and stall logic driving the pipeline register enables" />
+                </button>
+                <figcaption>Pipeline, cache hierarchy, and the stall that joins them.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/cpu-cache-waveform.jpg"
+                  data-caption="Waveform plotted from a ModelSim VCD dump of the load/store benchmark: each store sits in MEM while stall is high, the PC holds, and the whole pipeline advances on the cycle access_done rises.">
+                  <img src="assets/projects/cpu-cache-waveform-thumb.jpg" loading="lazy" width="800" height="271"
+                    alt="Simulation waveform showing stall high and the PC frozen while stores wait for the memory hierarchy" />
+                </button>
+                <figcaption>ModelSim run: the pipe freezes until access_done.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/cpu-cache-capacity-sweep.jpg"
+                  data-caption="Lab 5 measurement in ModelSim: write S bytes, re-read them, keep the slowest re-read. Each cache level appears as a step (5, 15, 45, 110 cycles), which gives the L1, L2 and L3 capacities of 128, 256 and 512 bytes.">
+                  <img src="assets/projects/cpu-cache-capacity-sweep-thumb.jpg" loading="lazy" width="800" height="420"
+                    alt="Plot of slowest re-read latency versus working-set size, stepping at 128, 256 and 512 bytes" />
+                </button>
+                <figcaption>Reverse-engineering the cache sizes from timing.</figcaption>
+              </figure>
+            </div>
             <ul class="tag-list" aria-label="Tags">
               <li>SystemVerilog</li>
               <li>ModelSim</li>
