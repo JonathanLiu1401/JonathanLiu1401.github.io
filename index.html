@@ -720,6 +720,34 @@
 
           <article class="project-card">
             <header>
+              <h3>5-Stage Pipelined ARM CPU with a Multi-Level Cache</h3>
+              <p class="project-sub">EE 469 Computer Architecture &middot; SystemVerilog &middot; ModelSim</p>
+            </header>
+            <p>
+              Designed a <strong>64-bit ARM</strong> processor in gate-level structural
+              <strong>SystemVerilog</strong>, from the register file and a 64-bit ALU up to a
+              single-cycle datapath, then a <strong>5-stage pipeline</strong> with data forwarding,
+              branches resolved in decode, and condition-flag forwarding.
+              Reverse-engineered an encrypted <strong>3-level cache hierarchy</strong> from access
+              timing alone (block sizes, capacities, associativity, replacement and write policies),
+              then replaced the CPU's ideal data memory with it by adding a
+              <strong>pipeline-wide stall</strong> on the memory handshake. All 9 benchmark programs,
+              including bubble sort and recursive Fibonacci, give the same results as with ideal
+              memory, checked by a self-checking testbench that verifies every load against a shadow
+              copy of memory.
+            </p>
+            <ul class="tag-list" aria-label="Tags">
+              <li>SystemVerilog</li>
+              <li>ModelSim</li>
+              <li>Pipelining</li>
+              <li>Caches</li>
+              <li>Computer Architecture</li>
+            </ul>
+            <p class="project-date">Oct &ndash; Dec 2026</p>
+          </article>
+
+          <article class="project-card">
+            <header>
               <h3>Three-Band Active Audio Equalizer</h3>
               <p class="project-sub">EE 233 Course Project &middot; Op-Amps &middot; LTspice</p>
             </header>
