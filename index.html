@@ -217,8 +217,9 @@
             I'm an Electrical and Computer Engineering student at the University of
             Washington (GPA 3.93), admitted to ECE's Combined BS/MS program on the Analog
             and Mixed-Signal Design pathway (B.S. 2027, M.S. 2028). My IC work includes a
-            single-stage 5T OTA in Cadence GPDK045 (45&nbsp;nm), sized from first principles
-            and verified in ADE Assembler.
+            precision bandgap voltage reference and telescopic op-amp in TSMC 180&nbsp;nm, and a
+            2.2&nbsp;GHz full-custom register file memory in 45&nbsp;nm, both taken from schematic
+            through layout and parasitic extraction.
           </p>
           <p>
             I interned as a Hardware Engineering Intern at Trellis Robotics, where I
@@ -535,6 +536,125 @@
       <div class="container">
         <h2 class="section-title">Projects</h2>
         <div class="project-grid">
+
+          <article class="project-card">
+            <header>
+              <h3>Precision Bandgap Voltage Reference and Telescopic Op-Amp</h3>
+              <p class="project-sub">EE 435 Analog IC Design &middot; Cadence Virtuoso &middot; TSMC 180nm CMOS</p>
+            </header>
+            <p>
+              Engineered a <strong>bandgap voltage reference</strong>, the circuit that gives the rest of a chip a
+              voltage it can trust as temperature changes, in <strong>TSMC 180nm</strong> CMOS. Took it from
+              transistor-level design through layout, <strong>DRC/LVS</strong>, and <strong>parasitic
+                extraction</strong>, with a curvature-correction circuit that keeps the simulated output nearly flat
+              from &minus;30 to 120&nbsp;&deg;C. It achieved the <strong>best combined power, noise, area, and
+                accuracy in the class</strong>.
+            </p>
+            <p>
+              Then designed the <strong>telescopic cascode op-amp</strong> that controls the reference, automating
+              <strong>Spectre</strong> optimization across four amplifier topologies and engineering frequency
+              compensation that keeps the feedback loop stable with wide margin. Diagnosed a subtle
+              <strong>layout-dependent effect</strong> that shifted matched transistors and redesigned the layout to
+              eliminate it.
+            </p>
+            <div class="project-figs">
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/telescopic-opamp-schematic.jpg"
+                  data-caption="Signal path of the telescopic cascode op-amp: NMOS input pair, NMOS and PMOS cascodes, PMOS current-mirror load, single-ended output, and an RC compensation network.">
+                  <img src="assets/projects/telescopic-opamp-schematic-thumb.jpg" loading="lazy" width="800" height="890"
+                    alt="Transistor schematic of a single-ended telescopic cascode op-amp with RC compensation" />
+                </button>
+                <figcaption>Telescopic cascode op-amp, signal path.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/bandgap-vout-temp.jpg"
+                  data-caption="Post-layout simulation of the bandgap reference output from -30 to 120 C. The total change is about one microvolt on a 0.1 V output at the typical process corner.">
+                  <img src="assets/projects/bandgap-vout-temp-thumb.jpg" loading="lazy" width="800" height="309"
+                    alt="Plot of bandgap reference output voltage versus temperature, nearly flat from minus 30 to 120 degrees C" />
+                </button>
+                <figcaption>Reference output vs. temperature, post-layout.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/bandgap-loop-stability.jpg"
+                  data-caption="Post-layout stability analysis of the op-amp inside the bandgap feedback loop, showing loop gain and phase with the phase margin marked.">
+                  <img src="assets/projects/bandgap-loop-stability-thumb.jpg" loading="lazy" width="800" height="731"
+                    alt="Bode plot of loop gain and phase for the op-amp inside the bandgap loop" />
+                </button>
+                <figcaption>Feedback loop stability, post-layout.</figcaption>
+              </figure>
+            </div>
+            <ul class="tag-list" aria-label="Tags">
+              <li>TSMC 180nm</li>
+              <li>Bandgap Reference</li>
+              <li>Telescopic Op-Amp</li>
+              <li>Spectre</li>
+              <li>Calibre DRC/LVS/PEX</li>
+              <li>Frequency Compensation</li>
+            </ul>
+            <p class="project-date">Nov &ndash; Dec 2026</p>
+          </article>
+
+          <article class="project-card">
+            <header>
+              <h3>2.2 GHz Full-Custom Register File Memory</h3>
+              <p class="project-sub">EE 476 VLSI Final Project &middot; Team of 3 &middot; Cadence Virtuoso &middot; FreePDK45 (45nm)</p>
+            </header>
+            <p>
+              Created a <strong>full-custom register file</strong>, the small, fast memory inside a processor, in
+              <strong>45nm CMOS</strong>: 13 words of 16 bits with one write port and two read ports. It runs at
+              <strong>2.2&nbsp;GHz</strong> in post-layout simulation, more than twice the required clock rate, for
+              about <strong>70&nbsp;Gb/s</strong> of read bandwidth, in roughly an eighth of the allowed area.
+            </p>
+            <p>
+              On a three-person team, I engineered the <strong>memory cell, latches, clock generator, and output
+                drivers</strong>, created the <strong>top-level layout</strong>, and ran all physical verification and
+              testing; teammates designed the address decoders and top-level schematic. Devised a
+              <strong>self-timed clock generator</strong> that eliminates a race condition able to overwrite stored
+              data, and scripted an <strong>HSPICE</strong> test suite that checks every word on both the schematic and
+              the extracted layout.
+            </p>
+            <div class="project-figs">
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-layout.jpg"
+                  data-caption="Top-level register file layout in Cadence Virtuoso (FreePDK45): write decoder and read decoder on the left, the 13 x 16 memory array in the middle, the second read decoder on the right. About 60 um x 28 um.">
+                  <img src="assets/projects/regfile-layout-thumb.jpg" loading="lazy" width="800" height="429"
+                    alt="Virtuoso layout of a 13 by 16 bit register file with decoders on both sides of the memory array" />
+                </button>
+                <figcaption>Top-level layout, DRC and LVS clean.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-bitcell.jpg"
+                  data-caption="Memory cell schematic: a write transmission gate, a storage loop whose feedback turns off during a write, and two tristate read ports.">
+                  <img src="assets/projects/regfile-bitcell-thumb.jpg" loading="lazy" width="800" height="504"
+                    alt="Schematic of a register file memory cell with one write port and two tristate read ports" />
+                </button>
+                <figcaption>Memory cell: one write port, two read ports.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-sch-vs-pex.jpg"
+                  data-caption="HSPICE comparison of the same write-then-read before and after parasitic extraction. Wiring capacitance from the layout delays the read data by about 70 ps.">
+                  <img src="assets/projects/regfile-sch-vs-pex-thumb.jpg" loading="lazy" width="800" height="483"
+                    alt="HSPICE waveforms comparing schematic and extracted register file read delay" />
+                </button>
+                <figcaption>Schematic vs. extracted read timing.</figcaption>
+              </figure>
+            </div>
+            <ul class="tag-list" aria-label="Tags">
+              <li>FreePDK45</li>
+              <li>Full-Custom Layout</li>
+              <li>Memory Design</li>
+              <li>HSPICE</li>
+              <li>Calibre DRC/LVS/PEX</li>
+              <li>Custom Clocking</li>
+            </ul>
+            <p class="project-date">Nov &ndash; Dec 2026</p>
+          </article>
 
           <article class="project-card">
             <header>
@@ -1105,19 +1225,18 @@
               Engineering Honor Society Inductee (Top 12.5%), Lawrence &amp; Lucille Frey Endowed EE Scholarship
               (2026&ndash;27), Annual Dean's List (2024&ndash;2026).</li>
             <li>
-              <strong>Relevant coursework:</strong> Analog IC Design (EE&nbsp;332),
+              <strong>Relevant coursework:</strong> Analog IC Design (EE&nbsp;332, EE&nbsp;435),
+              VLSI I (EE&nbsp;476), Computer Architecture (EE&nbsp;469),
               Microelectronic Circuits (EE&nbsp;331), Digital Circuit Design (EE&nbsp;271),
               Signals &amp; Systems (EE&nbsp;241/242), Circuit Theory (EE&nbsp;215/233),
               Energy Systems (EE&nbsp;351), Control System Analysis (EE&nbsp;447),
               Hardware/Software Interface (CSE&nbsp;351), Data Structures (CSE&nbsp;123).
             </li>
             <li>
-              <strong>In progress (Fall 2026 &ndash; Spring 2027):</strong>
-              <strong>EE&nbsp;435/436 Analog IC Design</strong>, a full
-              <strong>tapeout</strong> project spanning schematic design, full-custom layout,
-              <strong>PVT corner</strong> and <strong>Monte Carlo</strong> verification,
-              DRC/LVS signoff, and silicon test, plus
-              <strong>Memory Architecture</strong> and Advanced VLSI.
+              <strong>Upcoming (Winter &ndash; Spring 2027):</strong>
+              <strong>EE&nbsp;436/437 Integrated Systems Capstone</strong>, an analog IC
+              <strong>tapeout</strong> in TSMC 180&nbsp;nm spanning schematic design, full-custom layout,
+              and DRC/LVS signoff.
             </li>
           </ul>
         </article>
@@ -1349,11 +1468,17 @@
                 <li>Spectre</li>
                 <li>ADE Explorer</li>
                 <li>ADE Assembler</li>
-                <li>Siemens Calibre (nmDRC / nmLVS)</li>
+                <li>Siemens Calibre (nmDRC / nmLVS / PEX)</li>
                 <li>Full-Custom Layout (Placement &amp; Routing)</li>
                 <li>Parasitic Extraction</li>
                 <li>Device Modeling &amp; Parameter Extraction</li>
+                <li>TSMC 180nm CMOS</li>
                 <li>GPDK045 / FreePDK45 (45nm CMOS)</li>
+                <li>Synopsys HSPICE</li>
+                <li>Bandgap Voltage References</li>
+                <li>Telescopic / Cascode Op-Amps</li>
+                <li>Register File / Memory Design</li>
+                <li>SKILL Scripting</li>
                 <li>LTspice</li>
                 <li>SPICE</li>
                 <li>Op-Amps</li>
