@@ -737,6 +737,70 @@
             <p class="project-date">Nov &ndash; Dec 2026</p>
           </article>
 
+          <article class="project-card" style="grid-column:1/-1">
+            <header>
+              <h3>Custom Drone PCBs: Flight Controller, Electronic Speed Controller, and Smart Power Distribution Board</h3>
+              <p class="project-sub">Husky Robotics &middot; Hardware Lead &middot; Altium Designer</p>
+            </header>
+            <p style="flex:none">
+              Led the team that created a <strong>complete custom electronics set for an autonomous drone</strong>:
+              three PCBs designed to work together, from battery to motors. I architected the system, engineered
+              core circuits on each board, directed schematic and layout reviews, and took all three through
+              fabrication release.
+            </p>
+            <ul class="bullets">
+              <li><strong>Flight controller</strong> (6-layer, 150+ parts): the drone's brain, built around an
+                <strong>STM32H743</strong> with motion and pressure sensors, flight logging, USB-C, and redundant
+                power inputs, designed to run the <strong>PX4</strong> autopilot.</li>
+              <li><strong>Electronic speed controller</strong>: drives one brushless motor from a 6-cell battery using an
+                <strong>STM32G431</strong>, a three-phase gate driver, and power MOSFET half-bridges. Engineered the gate
+                driver, microcontroller, and power input circuits, and caught a fault that would have kept the motor driver
+                asleep <strong>before fabrication</strong>.</li>
+              <li><strong>Smart power distribution board</strong>: feeds four motors and regulates 5&nbsp;V and 12&nbsp;V for
+                the flight controller and <strong>Jetson</strong> computer while reporting live battery voltage and current.
+                Designed the battery sensing, surge and reverse-current protection, and connectors, and sized its
+                <strong>150&nbsp;A</strong> motor power path from 87 real flight logs.</li>
+            </ul>
+            <div class="project-figs">
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/drone-flight-controller.jpg"
+                  data-caption="Altium 3D model of the flight controller: STM32H743 in the center, microSD and buzzer at the top, USB-C on the right, and connectors for power, radio, and sensors around the edges.">
+                  <img src="assets/projects/drone-flight-controller-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="3D render of a custom STM32H743 drone flight controller PCB" />
+                </button>
+                <figcaption>Flight controller.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/drone-esc.jpg"
+                  data-caption="Altium 3D model of the electronic speed controller: battery input on the left, STM32G431 in the center, gate driver above it, and three MOSFET half-bridges feeding the motor pads on the right.">
+                  <img src="assets/projects/drone-esc-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="3D render of a custom brushless motor electronic speed controller PCB" />
+                </button>
+                <figcaption>Electronic speed controller.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/drone-pdb.jpg"
+                  data-caption="Altium 3D model of the smart power distribution board: battery input at the top, current-sense shunt on the left, four motor outputs at the corners, and the protection and 5 V / 12 V regulator circuits in the middle.">
+                  <img src="assets/projects/drone-pdb-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="3D render of a custom drone power distribution board PCB" />
+                </button>
+                <figcaption>Smart power distribution board.</figcaption>
+              </figure>
+            </div>
+            <ul class="tag-list" aria-label="Tags">
+              <li>Altium Designer</li>
+              <li>STM32</li>
+              <li>Multi-Layer PCB</li>
+              <li>Motor Control</li>
+              <li>Power Electronics</li>
+              <li>Team Leadership</li>
+            </ul>
+            <p class="project-date">2025 &ndash; Present</p>
+          </article>
+
           <article class="project-card">
             <header>
               <h3>Analog Building Blocks: Diff Pairs, Mirrors, and a 5T-OTA TIA</h3>
