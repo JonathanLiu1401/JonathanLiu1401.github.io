@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Jonathan Liu - Analog IC Designer in Training" />
   <meta property="og:description"
-    content="UW ECE undergraduate focused on analog IC design and mixed-signal systems. Currently designing a 5T-OTA-based CMOS op-amp in Cadence GPDK045 (45nm) and leading a custom drone flight controller." />
+    content="UW ECE undergraduate focused on analog IC design and mixed-signal systems. Designed a bandgap voltage reference and telescopic op-amp in TSMC 180nm and a 2.2 GHz full-custom register file in 45nm CMOS." />
   <meta property="og:url" content="https://jonathanliu1401.github.io/" />
   <meta property="og:site_name" content="Jonathan Liu" />
 
@@ -658,100 +658,6 @@
 
           <article class="project-card">
             <header>
-              <h3>5T-OTA-Based CMOS Operational Amplifier</h3>
-              <p class="project-sub">EE 332 Final Project &middot; Cadence Virtuoso &middot; GPDK045 (45nm)</p>
-            </header>
-            <p>
-              Designed a single-stage <strong>5T OTA</strong> in <strong>Cadence
-                Virtuoso</strong> (<strong>GPDK045</strong> 45nm CMOS, 1.5&nbsp;V supply)
-              wrapped in a resistive-feedback inverting amplifier (closed-loop gain 4,
-              2&nbsp;pF load at 100&nbsp;MHz). Achieved <strong>25.5&nbsp;dB</strong> DC
-              open-loop gain (18.9&nbsp;V/V), <strong>1.20&nbsp;GHz</strong>
-              gain-bandwidth product, clean <strong>1.0&nbsp;V</strong> peak-to-peak
-              output swing, and <strong>5.04&nbsp;mW</strong> total power dissipation.
-              Hand-sized devices from first-principles small-signal analysis with all six
-              transistors in saturation at V<sub>ov</sub>&nbsp;&gt;&nbsp;100&nbsp;mV,
-              then closed-loop-optimized via <strong>ADE Assembler</strong>
-              multi-objective sizing under all-saturation constraints.
-            </p>
-            <div class="project-figs">
-              <figure>
-                <button class="gallery-btn" type="button"
-                  data-full="assets/projects/ota-schematic.jpg"
-                  data-caption="5T-OTA core in Cadence Virtuoso (GPDK045): NMOS input pair, PMOS current-mirror load, and an NMOS tail mirrored from a 10 uA reference. Device widths, lengths, and annotated node voltages shown.">
-                  <img src="assets/projects/ota-schematic-thumb.jpg" loading="lazy" width="800" height="596"
-                    alt="Cadence Virtuoso schematic of a five-transistor OTA with annotated device sizes and node voltages" />
-                </button>
-                <figcaption>5T-OTA core schematic, annotated sizing and bias.</figcaption>
-              </figure>
-              <figure>
-                <button class="gallery-btn" type="button"
-                  data-full="assets/projects/ota-transient.jpg"
-                  data-caption="Closed-loop transient at 100 MHz: a 250 mV peak-to-peak input produces a clean 1.0 V peak-to-peak output for a gain of 4.0, with no clipping, confirming every device stays in saturation across the swing.">
-                  <img src="assets/projects/ota-transient-thumb.jpg" loading="lazy" width="800" height="349"
-                    alt="Transient simulation showing a 250 mV input and clean 1 V peak-to-peak output at 100 MHz" />
-                </button>
-                <figcaption>Closed-loop transient, 1.0 V swing at 100 MHz.</figcaption>
-              </figure>
-            </div>
-            <ul class="tag-list" aria-label="Tags">
-              <li>Cadence Virtuoso</li>
-              <li>ADE Assembler</li>
-              <li>GPDK045</li>
-              <li>Op-Amp</li>
-              <li>Analog IC</li>
-            </ul>
-            <p class="project-date">May 2026</p>
-          </article>
-
-          <article class="project-card">
-            <header>
-              <h3>Full-Custom CMOS Inverter: Layout to DRC/LVS Signoff</h3>
-              <p class="project-sub">EE 332 &middot; Cadence Virtuoso Layout XL &middot; FreePDK45 (45nm)</p>
-            </header>
-            <p>
-              Ran the complete custom IC flow on a CMOS inverter: schematic capture,
-              <strong>Spectre</strong> simulation, and <strong>full-custom layout</strong> in
-              <strong>Virtuoso Layout XL</strong> (device placement, metal routing, well and
-              body contacts). Signed off physical verification in
-              <strong>Siemens Calibre nmDRC/nmLVS</strong> with <strong>zero violations</strong>
-              across 167 rule checks and a clean LVS match, then analyzed post-layout
-              <strong>RC parasitic</strong> impact on propagation delay. Characterized the
-              voltage transfer curve and 10&ndash;90% rise/fall times, and derived the PMOS
-              sizing needed to center the switching threshold at V<sub>DD</sub>/2.
-            </p>
-            <div class="project-figs">
-              <figure>
-                <button class="gallery-btn" type="button"
-                  data-full="assets/projects/inverter-layout.jpg"
-                  data-caption="Full-custom CMOS inverter layout in Virtuoso Layout XL (FreePDK45): PMOS in the nwell on top, NMOS below, a shared vertical poly gate, metal1 VDD and GND rails, and body contacts on the outer sides.">
-                  <img src="assets/projects/inverter-layout-thumb.jpg" loading="lazy" width="520" height="763"
-                    alt="Full-custom CMOS inverter layout showing poly gate, active regions, contacts and metal1 rails" />
-                </button>
-                <figcaption>Full-custom inverter layout, FreePDK45.</figcaption>
-              </figure>
-              <figure>
-                <button class="gallery-btn" type="button"
-                  data-full="assets/projects/inverter-drc-lvs.jpg"
-                  data-caption="Calibre RVE physical verification: nmDRC reports No Results Found across all 167 rule checks, and the nmLVS comparison returns CORRECT with 4 matching ports, 4 matching nets, and both device instances matched.">
-                  <img src="assets/projects/inverter-drc-lvs-thumb.jpg" loading="lazy" width="800" height="421"
-                    alt="Calibre RVE windows showing zero DRC violations and a correct LVS comparison" />
-                </button>
-                <figcaption>Calibre nmDRC/nmLVS signoff, zero violations.</figcaption>
-              </figure>
-            </div>
-            <ul class="tag-list" aria-label="Tags">
-              <li>Virtuoso Layout XL</li>
-              <li>Calibre DRC/LVS</li>
-              <li>FreePDK45</li>
-              <li>Parasitic Extraction</li>
-              <li>Full-Custom Layout</li>
-            </ul>
-            <p class="project-date">April 2026</p>
-          </article>
-
-          <article class="project-card">
-            <header>
               <h3>Analog Building Blocks: Diff Pairs, Mirrors, and a 5T-OTA TIA</h3>
               <p class="project-sub">EE 332 CAD Series &middot; Cadence Virtuoso &middot; GPDK045 (45nm)</p>
             </header>
@@ -1233,6 +1139,18 @@
               Hardware/Software Interface (CSE&nbsp;351), Data Structures (CSE&nbsp;123).
             </li>
             <li>
+              <strong>Analog IC Design (EE&nbsp;435), TSMC 180nm:</strong> single-stage and cascode amplifiers,
+              current mirrors, <strong>bandgap references</strong>, telescopic and folded-cascode
+              <strong>op-amps</strong>, gain boosting, feedback, and <strong>frequency compensation</strong>.
+              Designed a bandgap reference and its op-amp from schematic to extracted layout.
+            </li>
+            <li>
+              <strong>VLSI I (EE&nbsp;476), 45nm CMOS:</strong> static and dynamic logic, flip-flop timing,
+              <strong>SRAM and DRAM</strong> cells and periphery, logical effort, low-power design, and interconnect
+              parasitics. Created full-custom standard cells, a ring oscillator, a flip-flop, and a 2.2&nbsp;GHz
+              register file.
+            </li>
+            <li>
               <strong>Upcoming (Winter &ndash; Spring 2027):</strong>
               <strong>EE&nbsp;436/437 Integrated Systems Capstone</strong>, an analog IC
               <strong>tapeout</strong> in TSMC 180&nbsp;nm spanning schematic design, full-custom layout,
@@ -1488,7 +1406,11 @@
                 <li>Differential Pairs</li>
                 <li>Device Mismatch &amp; CMRR</li>
                 <li>gm/ID Sizing</li>
-                <li>Frequency Compensation</li>
+                <li>Frequency Compensation &amp; Loop Stability</li>
+                <li>Custom Clocking &amp; Setup/Hold Timing</li>
+                <li>Standard Cell Design</li>
+                <li>Design-Space Optimization</li>
+                <li>Layout Matching &amp; Layout-Dependent Effects</li>
                 <li>Siemens L-Edit (Layout)</li>
                 <li>CMOS Process Flow (Litho / Etch / Sputter / Anneal)</li>
                 <li>Device Characterization (Keysight B1500A)</li>
