@@ -234,7 +234,7 @@
           <p>
             I led the Husky Robotics drone subteam. I managed three custom boards in
             parallel (flight controller, electronic speed controller, and power
-            distribution board), designed a 4-layer STM32H743 flight controller in Altium,
+            distribution board), designed a 6-layer STM32H743 flight controller PCB in Altium,
             and led electrical system integration for our University Rover Challenge
             quadrotor. I like work that spans transistors, boards, and the tests that
             close the loop.
@@ -440,7 +440,7 @@
                 <li><strong>Custom Flight Controller PCB:</strong> Piloted the design of a custom flight controller in
                   <strong>Altium Designer</strong> around an <strong>STM32H743VGT6</strong> (LQFP-100, 25&nbsp;MHz
                   Abracon crystal) to replace commercial solutions and enable deeper integration with autonomous drone
-                  systems - completed schematic capture and <strong>4-layer PCB layout</strong> integrating
+                  systems - completed schematic capture and <strong>6-layer PCB layout</strong> integrating
                   <strong>BMI270</strong> IMU, <strong>MS5611</strong> barometer, <strong>INA219</strong> current/power
                   telemetry, USB-C with <strong>TCPP01-M12</strong> PD-sink and ECMF2 ESD filter, microSD via SDMMC, and
                   6-pin JST-GH redundant power input. <strong>Fabricated and flight-proven</strong> alongside the ESC
@@ -542,7 +542,7 @@
               <h3>Precision Bandgap Voltage Reference and Telescopic Op-Amp</h3>
               <p class="project-sub">EE 435 Analog IC Design &middot; Cadence Virtuoso &middot; TSMC 180nm CMOS</p>
             </header>
-            <p>
+            <p style="flex:none">
               Engineered a <strong>bandgap voltage reference</strong>, the circuit that gives the rest of a chip a
               voltage it can trust as temperature changes, in <strong>TSMC 180nm</strong> CMOS. Took it from
               transistor-level design through layout, <strong>DRC/LVS</strong>, and <strong>parasitic
@@ -557,33 +557,42 @@
               <strong>layout-dependent effect</strong> that shifted matched transistors and redesigned the layout to
               eliminate it.
             </p>
-            <div class="project-figs">
+            <div class="project-figs" style="grid-template-columns:repeat(2,1fr)">
               <figure>
                 <button class="gallery-btn" type="button"
                   data-full="assets/projects/telescopic-opamp-schematic.jpg"
                   data-caption="Signal path of the telescopic cascode op-amp: NMOS input pair, NMOS and PMOS cascodes, PMOS current-mirror load, single-ended output, and an RC compensation network.">
-                  <img src="assets/projects/telescopic-opamp-schematic-thumb.jpg" loading="lazy" width="800" height="890"
-                    alt="Transistor schematic of a single-ended telescopic cascode op-amp with RC compensation" />
+                  <img src="assets/projects/telescopic-opamp-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Transistor schematic of a single-ended telescopic cascode op-amp" />
                 </button>
                 <figcaption>Telescopic cascode op-amp, signal path.</figcaption>
               </figure>
               <figure>
                 <button class="gallery-btn" type="button"
-                  data-full="assets/projects/bandgap-vout-temp.jpg"
-                  data-caption="Post-layout simulation of the bandgap reference output from -30 to 120 C. The total change is about one microvolt on a 0.1 V output at the typical process corner.">
-                  <img src="assets/projects/bandgap-vout-temp-thumb.jpg" loading="lazy" width="800" height="309"
-                    alt="Plot of bandgap reference output voltage versus temperature, nearly flat from minus 30 to 120 degrees C" />
+                  data-full="assets/projects/telescopic-opamp-full-schematic.jpg"
+                  data-caption="Complete op-amp: the bias network on the left generates the cascode gate voltages, and the telescopic cascode amplifier is on the right.">
+                  <img src="assets/projects/telescopic-opamp-full-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Full transistor schematic of the op-amp with its bias network" />
                 </button>
-                <figcaption>Reference output vs. temperature, post-layout.</figcaption>
+                <figcaption>Complete op-amp with bias network.</figcaption>
               </figure>
               <figure>
                 <button class="gallery-btn" type="button"
-                  data-full="assets/projects/bandgap-loop-stability.jpg"
-                  data-caption="Post-layout stability analysis of the op-amp inside the bandgap feedback loop, showing loop gain and phase with the phase margin marked.">
-                  <img src="assets/projects/bandgap-loop-stability-thumb.jpg" loading="lazy" width="800" height="731"
-                    alt="Bode plot of loop gain and phase for the op-amp inside the bandgap loop" />
+                  data-full="assets/projects/bandgap-core-schematic.jpg"
+                  data-caption="Bandgap core: PMOS current mirrors, bipolar transistors with the curvature-correction branch, the output resistor divider with filter capacitors, and the start-up circuit on the right.">
+                  <img src="assets/projects/bandgap-core-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Transistor schematic of the bandgap core with start-up circuit" />
                 </button>
-                <figcaption>Feedback loop stability, post-layout.</figcaption>
+                <figcaption>Bandgap core and start-up circuit.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/bandgap-top-schematic.jpg"
+                  data-caption="Top level: the op-amp senses two nodes of the bandgap core and drives its current mirrors, closing the feedback loop that sets the reference voltage.">
+                  <img src="assets/projects/bandgap-top-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Top-level schematic of the op-amp in feedback with the bandgap core" />
+                </button>
+                <figcaption>Top level: op-amp and core in feedback.</figcaption>
               </figure>
             </div>
             <ul class="tag-list" aria-label="Tags">
@@ -602,7 +611,7 @@
               <h3>2.2 GHz Full-Custom Register File Memory</h3>
               <p class="project-sub">EE 476 VLSI Final Project &middot; Team of 3 &middot; Cadence Virtuoso &middot; FreePDK45 (45nm)</p>
             </header>
-            <p>
+            <p style="flex:none">
               Created a <strong>full-custom register file</strong>, the small, fast memory inside a processor, in
               <strong>45nm CMOS</strong>: 13 words of 16 bits with one write port and two read ports. It runs at
               <strong>2.2&nbsp;GHz</strong> in post-layout simulation with about
@@ -617,32 +626,95 @@
               the extracted layout.
             </p>
             <div class="project-figs">
-              <figure>
+              <figure style="grid-column:1/-1">
                 <button class="gallery-btn" type="button"
-                  data-full="assets/projects/regfile-layout.jpg"
-                  data-caption="Top-level register file layout in Cadence Virtuoso (FreePDK45): write decoder and read decoder on the left, the 13 x 16 memory array in the middle, the second read decoder on the right. About 60 um x 28 um.">
-                  <img src="assets/projects/regfile-layout-thumb.jpg" loading="lazy" width="800" height="429"
-                    alt="Virtuoso layout of a 13 by 16 bit register file with decoders on both sides of the memory array" />
+                  data-full="assets/projects/regfile-full-layout.jpg"
+                  data-caption="Full-chip register file layout in Cadence Virtuoso (FreePDK45), every layer shown: address decoders on both sides, the 13 x 16 memory array in the middle, data latches along the top, and output drivers along the bottom. About 60 um x 28 um.">
+                  <img src="assets/projects/regfile-full-layout-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Complete register file layout showing the memory array, decoders, latches, and output drivers" />
                 </button>
-                <figcaption>Top-level layout, DRC and LVS clean.</figcaption>
+                <figcaption>Full-chip layout: memory array, decoders, latches, and output drivers.</figcaption>
               </figure>
               <figure>
                 <button class="gallery-btn" type="button"
-                  data-full="assets/projects/regfile-bitcell.jpg"
-                  data-caption="Memory cell schematic: a write transmission gate, a storage loop whose feedback turns off during a write, and two tristate read ports.">
-                  <img src="assets/projects/regfile-bitcell-thumb.jpg" loading="lazy" width="800" height="504"
-                    alt="Schematic of a register file memory cell with one write port and two tristate read ports" />
+                  data-full="assets/projects/regfile-top-schematic.jpg"
+                  data-caption="Top-level schematic: input latches and clock generator, one write decoder, two read decoders, the memory array, and the output drivers.">
+                  <img src="assets/projects/regfile-top-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Top-level register file block schematic" />
                 </button>
-                <figcaption>Memory cell: one write port, two read ports.</figcaption>
+                <figcaption>Top-level schematic.</figcaption>
               </figure>
               <figure>
                 <button class="gallery-btn" type="button"
-                  data-full="assets/projects/regfile-sch-vs-pex.jpg"
-                  data-caption="HSPICE comparison of the same write-then-read before and after parasitic extraction. Wiring capacitance from the layout delays the read data by about 70 ps.">
-                  <img src="assets/projects/regfile-sch-vs-pex-thumb.jpg" loading="lazy" width="800" height="483"
-                    alt="HSPICE waveforms comparing schematic and extracted register file read delay" />
+                  data-full="assets/projects/regfile-bitcell-schematic.jpg"
+                  data-caption="Memory cell: a write transmission gate, a storage loop whose feedback turns off during a write, and two tristate read ports.">
+                  <img src="assets/projects/regfile-bitcell-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Memory cell schematic" />
                 </button>
-                <figcaption>Schematic vs. extracted read timing.</figcaption>
+                <figcaption>Memory cell schematic.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-bitcell-layout.jpg"
+                  data-caption="Memory cell layout, pitch-matched to tile into the array, with shared power rails, word lines running across, and bit lines running down.">
+                  <img src="assets/projects/regfile-bitcell-layout-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Memory cell layout in Virtuoso" />
+                </button>
+                <figcaption>Memory cell layout.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-latch-schematic.jpg"
+                  data-caption="Transmission-gate latch that holds the write data, address, and enable while a word is written.">
+                  <img src="assets/projects/regfile-latch-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Input latch schematic" />
+                </button>
+                <figcaption>Input latch schematic.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-latch-layout.jpg"
+                  data-caption="Layout of the input latch, drawn to the same width and height as the memory cell so it sits directly above its column.">
+                  <img src="assets/projects/regfile-latch-layout-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Input latch layout in Virtuoso" />
+                </button>
+                <figcaption>Input latch layout.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-clockgen-schematic.jpg"
+                  data-caption="Self-timed clock generator: a 12-inverter delay chain combined with the original clock keeps the latches closed until the write has finished.">
+                  <img src="assets/projects/regfile-clockgen-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Clock generator schematic" />
+                </button>
+                <figcaption>Clock generator schematic.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-clockgen-layout.jpg"
+                  data-caption="Layout of the clock generator: the delay chain on the left, the combining gate and output inverter on the right.">
+                  <img src="assets/projects/regfile-clockgen-layout-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Clock generator layout in Virtuoso" />
+                </button>
+                <figcaption>Clock generator layout.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-driver-schematic.jpg"
+                  data-caption="Three-stage tapered output driver, each stage three times larger than the last.">
+                  <img src="assets/projects/regfile-driver-schematic-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Output driver schematic" />
+                </button>
+                <figcaption>Output driver schematic.</figcaption>
+              </figure>
+              <figure>
+                <button class="gallery-btn" type="button"
+                  data-full="assets/projects/regfile-driver-layout.jpg"
+                  data-caption="Layout of the output driver, folded to fit the width of one memory column.">
+                  <img src="assets/projects/regfile-driver-layout-thumb.jpg" loading="lazy" width="800" height="500"
+                    alt="Output driver layout in Virtuoso" />
+                </button>
+                <figcaption>Output driver layout.</figcaption>
               </figure>
             </div>
             <ul class="tag-list" aria-label="Tags">
@@ -1097,7 +1169,7 @@
                 <p class="edu-degree">M.S., Electrical and Computer Engineering - Combined BS/MS</p>
               </div>
             </div>
-            <p class="edu-meta"><span>Seattle, WA</span><span>Sep 2027 &ndash; June 2028</span></p>
+            <p class="edu-meta"><span>Seattle, WA</span><span>Jan 2028 &ndash; Aug 2028</span></p>
           </header>
           <ul class="bullets">
             <li><strong>Nominated and admitted in August 2026</strong> to UW ECE's selective
@@ -1107,7 +1179,7 @@
               concentrated on analog and mixed-signal integrated circuit design, building directly on the
               Cadence Virtuoso, full-custom layout, and device-characterization work below.</li>
             <li><strong>B.S. and M.S. in four years.</strong> Completing the bachelor's in three years
-              (2024&ndash;2027) and the master's in one (2027&ndash;2028). I entered UW with almost no AP
+              (2024&ndash;2027) and the master's in 2028. I entered UW with almost no AP
               or STEM transfer credit, so the compressed timeline is the product of full course loads and
               summer terms rather than advanced standing.</li>
           </ul>
